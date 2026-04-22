@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <menuitem
+        id="br_account_rule_engine_menu_root"
+        name="Motor de Regras"
+        parent="br_account_core.br_account_core_menu_root"
+        sequence="20"
+        groups="br_account_rule_engine.group_br_account_rule_engine_user,br_account_rule_engine.group_br_account_rule_engine_manager"
+    />
+</odoo>

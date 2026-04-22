@@ -1,0 +1,22 @@
+<odoo>
+    <record id="action_br_stock_account_event" model="ir.actions.act_window">
+        <field name="name">Eventos de Estoque</field>
+        <field name="res_model">br.stock.account.event</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <menuitem
+        id="menu_br_stock_account_bridge_root"
+        name="Bridge Estoque"
+        parent="br_account_core.br_account_core_menu_root"
+        sequence="123"
+        groups="br_stock_account_bridge.group_br_stock_account_bridge_user"/>
+
+    <menuitem
+        id="menu_br_stock_account_event"
+        name="Eventos"
+        parent="menu_br_stock_account_bridge_root"
+        action="action_br_stock_account_event"
+        sequence="10"
+        groups="br_stock_account_bridge.group_br_stock_account_bridge_user"/>
+</odoo>

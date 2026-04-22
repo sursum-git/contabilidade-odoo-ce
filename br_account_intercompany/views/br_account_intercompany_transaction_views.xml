@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_br_account_intercompany_transaction_list" model="ir.ui.view">
+        <field name="name">br.account.intercompany.transaction.list</field>
+        <field name="model">br.account.intercompany.transaction</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="code"/>
+                <field name="name"/>
+                <field name="company_source_id"/>
+                <field name="company_target_id"/>
+                <field name="transaction_type"/>
+                <field name="date"/>
+                <field name="amount"/>
+                <field name="currency_id"/>
+                <field name="state"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_br_account_intercompany_transaction_form" model="ir.ui.view">
+        <field name="name">br.account.intercompany.transaction.form</field>
+        <field name="model">br.account.intercompany.transaction</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="action_ready" string="Preparar" type="object" invisible="state not in ('draft', 'error')"/>
+                    <button name="action_process" string="Processar" type="object" invisible="state not in ('draft', 'ready')"/>
+                    <button name="action_reverse" string="Estornar" type="object" invisible="state != 'processed'"/>
+                    <field name="state" widget="statusbar" statusbar_visible="draft,ready,processing,processed,error,reversed"/>
+                </header>
+                <sheet>
+                    <group>
+                        <field name="code"/>
+                        <field name="name"/>
+                        <field name="transaction_type"/>
+                        <field name="currency_id"/>
+                    </group>
+                    <group>
+                        <field name="company_source_id"/>
+                        <field name="company_target_id"/>
+                        <field name="date"/>
+                        <field name="competence_date"/>
+                    </group>
+                    <group>
+                        <field name="amount"/>
+                        <field name="posting_run_id"/>
+                        <field name="origin_model"/>
+                        <field name="origin_id"/>
+                    </group>
+                    <group>
+                        <field name="source_move_id" readonly="1"/>
+                        <field name="target_move_id" readonly="1"/>
+                        <field name="consolidation_flag"/>
+                        <field name="elimination_group"/>
+                        <field name="elimination_type"/>
+                    </group>
+                    <group>
+                        <field name="history" readonly="0"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_br_account_intercompany_transaction" model="ir.actions.act_window">
+        <field name="name">Transacoes Intercompany</field>
+        <field name="res_model">br.account.intercompany.transaction</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <menuitem
+        id="menu_br_account_intercompany_transaction"
+        name="Transacoes"
+        parent="br_account_intercompany_menu_root"
+        action="action_br_account_intercompany_transaction"
+        sequence="30"
+    />
+</odoo>

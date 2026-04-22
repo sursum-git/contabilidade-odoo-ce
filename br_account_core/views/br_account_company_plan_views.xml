@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_br_account_company_plan_list" model="ir.ui.view">
+        <field name="name">br.account.company.plan.list</field>
+        <field name="model">br.account.company.plan</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="company_id"/>
+                <field name="account_plan_id"/>
+                <field name="cost_center_plan_id"/>
+                <field name="date_start"/>
+                <field name="date_end"/>
+                <field name="active"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_br_account_company_plan_form" model="ir.ui.view">
+        <field name="name">br.account.company.plan.form</field>
+        <field name="model">br.account.company.plan</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        <field name="company_id"/>
+                        <field name="account_plan_id"/>
+                        <field name="cost_center_plan_id"/>
+                        <field name="date_start"/>
+                        <field name="date_end"/>
+                        <field name="active"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_br_account_company_plan" model="ir.actions.act_window">
+        <field name="name">Planos Vigentes</field>
+        <field name="res_model">br.account.company.plan</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <menuitem
+        id="menu_br_account_company_plan"
+        name="Planos Vigentes"
+        parent="br_account_core_menu_root"
+        action="action_br_account_company_plan"
+        sequence="35"
+    />
+</odoo>

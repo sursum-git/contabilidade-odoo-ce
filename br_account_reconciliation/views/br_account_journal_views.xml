@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_br_account_journal_form_reconciliation" model="ir.ui.view">
+        <field name="name">br.account.journal.form.reconciliation</field>
+        <field name="model">br.account.journal</field>
+        <field name="inherit_id" ref="br_account_core.view_br_account_journal_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='allow_reconciliation']" position="after">
+                <field name="reconciliation_type_default"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>

@@ -1,0 +1,61 @@
+version: "3.9"
+
+services:
+  db:
+    image: postgres:16
+    container_name: ${POSTGRES_CONTAINER:-contabilidade-postgres}
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-postgres}
+      POSTGRES_USER: ${POSTGRES_USER:-odoo}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-odoo}
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-odoo}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  odoo-web:
+    image: odoo:19
+    container_name: ${ODOO_WEB_CONTAINER:-contabilidade-odoo-web}
+    depends_on:
+      db:
+        condition: service_healthy
+    ports:
+      - "${WEB_PORT:-8069}:8069"
+    volumes:
+      - /proj_contabilidade:/proj_contabilidade
+      - odoo_web_data:/var/lib/odoo
+    environment:
+      ODOO_DB_HOST: ${ODOO_DB_HOST:-db}
+      ODOO_DB_PORT: ${ODOO_DB_PORT:-5432}
+      ODOO_DB_USER: ${ODOO_DB_USER:-odoo}
+      ODOO_DB_PASSWORD: ${ODOO_DB_PASSWORD:-odoo}
+    command: ["bash", "/proj_contabilidade/deploy/start-web.sh"]
+    restart: unless-stopped
+
+  odoo-tests:
+    image: odoo:19
+    container_name: ${ODOO_TESTS_CONTAINER:-contabilidade-odoo-tests}
+    depends_on:
+      db:
+        condition: service_healthy
+    profiles: ["test"]
+    volumes:
+      - /proj_contabilidade:/proj_contabilidade
+    environment:
+      ODOO_DB_HOST: ${ODOO_DB_HOST:-db}
+      ODOO_DB_PORT: ${ODOO_DB_PORT:-5432}
+      ODOO_DB_USER: ${ODOO_DB_USER:-odoo}
+      ODOO_DB_PASSWORD: ${ODOO_DB_PASSWORD:-odoo}
+      ODOO_TEST_DB: ${ODOO_TEST_DB:-odoo_test_contabilidade}
+      ODOO_TEST_MODULES: ${ODOO_TEST_MODULES:-br_account_core,br_account_rule_engine,br_account_reports,br_account_allocation,br_account_reconciliation,br_account_intercompany,br_finance_account_bridge,br_sale_account_bridge,br_purchase_account_bridge,br_stock_account_bridge}
+      ODOO_TEST_TAGS: ${ODOO_TEST_TAGS:-}
+      ODOO_TEST_HTTP_PORT: ${ODOO_TEST_HTTP_PORT:-8090}
+    command: ["bash", "/proj_contabilidade/deploy/run-tests.sh"]
+    restart: "no"
+
+volumes:
+  postgres_data:
+  odoo_web_data:

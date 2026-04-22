@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="group_br_account_core_user" model="res.groups">
+        <field name="name">Contabilidade BR - Nucleo - Usuario</field>
+    </record>
+
+    <record id="group_br_account_core_supervisor" model="res.groups">
+        <field name="name">Contabilidade BR - Nucleo - Supervisor</field>
+        <field name="implied_ids" eval="[(4, ref('br_account_core.group_br_account_core_user'))]"/>
+    </record>
+
+    <record id="group_br_account_core_manager" model="res.groups">
+        <field name="name">Contabilidade BR - Nucleo - Gerente</field>
+        <field name="implied_ids" eval="[(4, ref('br_account_core.group_br_account_core_supervisor'))]"/>
+    </record>
+
+    <record id="group_br_account_user" model="res.groups">
+        <field name="name">Contabilidade BR - Usuario</field>
+        <field name="implied_ids" eval="[(4, ref('br_account_core.group_br_account_core_user'))]"/>
+    </record>
+
+    <record id="group_br_account_manager" model="res.groups">
+        <field name="name">Contabilidade BR - Gerente</field>
+        <field name="implied_ids" eval="[
+            (4, ref('br_account_core.group_br_account_user')),
+            (4, ref('br_account_core.group_br_account_core_manager'))
+        ]"/>
+    </record>
+
+    <record id="group_br_account_admin" model="res.groups">
+        <field name="name">Contabilidade BR - Administrador</field>
+        <field name="implied_ids" eval="[(4, ref('br_account_core.group_br_account_manager'))]"/>
+    </record>
+</odoo>

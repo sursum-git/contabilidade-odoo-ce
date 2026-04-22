@@ -1,0 +1,106 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_br_account_calendar_list" model="ir.ui.view">
+        <field name="name">br.account.calendar.list</field>
+        <field name="model">br.account.calendar</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="code"/>
+                <field name="name"/>
+                <field name="type"/>
+                <field name="company_id"/>
+                <field name="active"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_br_account_calendar_form" model="ir.ui.view">
+        <field name="name">br.account.calendar.form</field>
+        <field name="model">br.account.calendar</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        <field name="code"/>
+                        <field name="name"/>
+                        <field name="type"/>
+                        <field name="company_id"/>
+                        <field name="active"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_br_account_calendar" model="ir.actions.act_window">
+        <field name="name">Calendarios</field>
+        <field name="res_model">br.account.calendar</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <record id="view_br_account_calendar_period_list" model="ir.ui.view">
+        <field name="name">br.account.calendar.period.list</field>
+        <field name="model">br.account.calendar.period</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="calendar_id"/>
+                <field name="code"/>
+                <field name="name"/>
+                <field name="date_start"/>
+                <field name="date_end"/>
+                <field name="sequence"/>
+                <field name="year"/>
+                <field name="month"/>
+                <field name="quarter"/>
+                <field name="is_adjustment"/>
+                <field name="active"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_br_account_calendar_period_form" model="ir.ui.view">
+        <field name="name">br.account.calendar.period.form</field>
+        <field name="model">br.account.calendar.period</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        <field name="calendar_id"/>
+                        <field name="code"/>
+                        <field name="name"/>
+                        <field name="date_start"/>
+                        <field name="date_end"/>
+                        <field name="sequence"/>
+                        <field name="year"/>
+                        <field name="month"/>
+                        <field name="quarter"/>
+                        <field name="is_adjustment"/>
+                        <field name="active"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_br_account_calendar_period" model="ir.actions.act_window">
+        <field name="name">Periodos</field>
+        <field name="res_model">br.account.calendar.period</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <menuitem
+        id="menu_br_account_calendar"
+        name="Calendarios"
+        parent="br_account_core_menu_config"
+        action="action_br_account_calendar"
+        sequence="20"
+    />
+
+    <menuitem
+        id="menu_br_account_calendar_period"
+        name="Periodos"
+        parent="br_account_core_menu_config"
+        action="action_br_account_calendar_period"
+        sequence="30"
+    />
+</odoo>

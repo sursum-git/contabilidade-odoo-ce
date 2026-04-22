@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <menuitem
+        id="br_account_reconciliation_menu_root"
+        name="Conciliacao"
+        parent="br_account_core.br_account_core_menu_root"
+        sequence="45"
+        groups="br_account_reconciliation.group_br_account_reconciliation_user,br_account_reconciliation.group_br_account_reconciliation_manager"
+    />
+</odoo>

@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_br_account_allocation_matrix_list" model="ir.ui.view">
+        <field name="name">br.account.allocation.matrix.list</field>
+        <field name="model">br.account.allocation.matrix</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="code"/>
+                <field name="name"/>
+                <field name="company_id"/>
+                <field name="allocation_basis_type"/>
+                <field name="date_start"/>
+                <field name="date_end"/>
+                <field name="total_percentage"/>
+                <field name="active"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_br_account_allocation_matrix_form" model="ir.ui.view">
+        <field name="name">br.account.allocation.matrix.form</field>
+        <field name="model">br.account.allocation.matrix</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        <field name="code"/>
+                        <field name="name"/>
+                        <field name="company_id"/>
+                        <field name="allocation_basis_type"/>
+                    </group>
+                    <group>
+                        <field name="date_start"/>
+                        <field name="date_end"/>
+                        <field name="total_percentage" readonly="1"/>
+                        <field name="active"/>
+                    </group>
+                    <group>
+                        <field name="notes"/>
+                    </group>
+                    <notebook>
+                        <page string="Linhas">
+                            <field name="line_ids">
+                                <list editable="bottom">
+                                    <field name="sequence"/>
+                                    <field name="target_company_id"/>
+                                    <field name="target_account_id"/>
+                                    <field name="target_cost_center_id"/>
+                                    <field name="target_item_id"/>
+                                    <field name="target_value_class_id"/>
+                                    <field name="percentage"/>
+                                    <field name="fixed_amount"/>
+                                    <field name="weight"/>
+                                    <field name="driver_value"/>
+                                </list>
+                                <form>
+                                    <group>
+                                        <field name="sequence"/>
+                                        <field name="target_company_id"/>
+                                        <field name="target_account_id"/>
+                                        <field name="target_cost_center_id"/>
+                                    </group>
+                                    <group>
+                                        <field name="target_item_id"/>
+                                        <field name="target_value_class_id"/>
+                                        <field name="percentage"/>
+                                        <field name="fixed_amount"/>
+                                    </group>
+                                    <group>
+                                        <field name="weight"/>
+                                        <field name="driver_value"/>
+                                        <field name="notes"/>
+                                    </group>
+                                </form>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_br_account_allocation_matrix" model="ir.actions.act_window">
+        <field name="name">Matrizes de Rateio</field>
+        <field name="res_model">br.account.allocation.matrix</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <menuitem
+        id="menu_br_account_allocation_matrix"
+        name="Matrizes"
+        parent="br_account_allocation_menu_root"
+        action="action_br_account_allocation_matrix"
+        sequence="10"
+    />
+</odoo>

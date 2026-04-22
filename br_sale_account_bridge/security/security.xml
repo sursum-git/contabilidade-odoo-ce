@@ -1,0 +1,11 @@
+<odoo>
+    <record id="group_br_sale_account_bridge_user" model="res.groups">
+        <field name="name">Contabilidade BR - Ponte de Vendas - Usuario</field>
+        <field name="implied_ids" eval="[(4, ref('br_account_rule_engine.group_br_account_rule_engine_user'))]"/>
+    </record>
+
+    <record id="group_br_sale_account_bridge_manager" model="res.groups">
+        <field name="name">Contabilidade BR - Ponte de Vendas - Gerente</field>
+        <field name="implied_ids" eval="[(4, ref('group_br_sale_account_bridge_user'))]"/>
+    </record>
+</odoo>

@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <menuitem
+        id="br_account_core_menu_root"
+        name="Contabilidade BR"
+        sequence="70"
+        groups="br_account_core.group_br_account_core_user,br_account_core.group_br_account_core_manager"
+    />
+
+    <menuitem
+        id="br_account_core_menu_config"
+        name="Cadastros"
+        parent="br_account_core_menu_root"
+        sequence="10"
+        groups="br_account_core.group_br_account_core_user,br_account_core.group_br_account_core_manager"
+    />
+</odoo>

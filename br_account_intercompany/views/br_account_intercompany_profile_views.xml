@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_br_account_intercompany_profile_list" model="ir.ui.view">
+        <field name="name">br.account.intercompany.profile.list</field>
+        <field name="model">br.account.intercompany.profile</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="company_id"/>
+                <field name="related_company_id"/>
+                <field name="receivable_account_id"/>
+                <field name="payable_account_id"/>
+                <field name="default_journal_id"/>
+                <field name="date_start"/>
+                <field name="date_end"/>
+                <field name="active"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_br_account_intercompany_profile_form" model="ir.ui.view">
+        <field name="name">br.account.intercompany.profile.form</field>
+        <field name="model">br.account.intercompany.profile</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        <field name="company_id"/>
+                        <field name="related_company_id"/>
+                        <field name="default_journal_id"/>
+                        <field name="active"/>
+                    </group>
+                    <group>
+                        <field name="receivable_account_id"/>
+                        <field name="payable_account_id"/>
+                        <field name="date_start"/>
+                        <field name="date_end"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_br_account_intercompany_profile" model="ir.actions.act_window">
+        <field name="name">Perfis Intercompany</field>
+        <field name="res_model">br.account.intercompany.profile</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <menuitem
+        id="menu_br_account_intercompany_profile"
+        name="Perfis"
+        parent="br_account_intercompany_menu_root"
+        action="action_br_account_intercompany_profile"
+        sequence="10"
+    />
+</odoo>

@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_br_account_reconciliation_undo_wizard_form" model="ir.ui.view">
+        <field name="name">br.account.reconciliation.undo.wizard.form</field>
+        <field name="model">br.account.reconciliation.undo.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Desfazer Conciliacao">
+                <group>
+                    <field name="reconciliation_id" readonly="1"/>
+                    <field name="reason"/>
+                </group>
+                <footer>
+                    <button name="action_confirm" string="Confirmar" type="object" class="btn-primary"/>
+                    <button string="Fechar" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+</odoo>

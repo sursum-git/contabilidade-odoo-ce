@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_br_account_move_form_allocation" model="ir.ui.view">
+        <field name="name">br.account.move.form.allocation</field>
+        <field name="model">br.account.move</field>
+        <field name="inherit_id" ref="br_account_core.view_br_account_move_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//group[field[@name='history']]" position="after">
+                <group>
+                    <field name="allocation_rule_id" readonly="1"/>
+                    <field name="allocation_matrix_id" readonly="1"/>
+                </group>
+            </xpath>
+            <xpath expr="//notebook/page/field[@name='line_ids']/list/field[@name='value_class_id']" position="after">
+                <field name="allocation_matrix_line_id" readonly="1"/>
+            </xpath>
+            <xpath expr="//notebook/page/field[@name='line_ids']/form/group[field[@name='history']]" position="after">
+                <group>
+                    <field name="allocation_rule_id" readonly="1"/>
+                    <field name="allocation_matrix_id" readonly="1"/>
+                    <field name="allocation_matrix_line_id" readonly="1"/>
+                </group>
+            </xpath>
+        </field>
+    </record>
+</odoo>

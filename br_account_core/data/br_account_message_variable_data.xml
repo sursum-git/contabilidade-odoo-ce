@@ -1,0 +1,146 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+    <record id="br_account_message_variable_company_name" model="br.account.message.variable">
+        <field name="code">company_name</field>
+        <field name="name">Nome da Empresa</field>
+        <field name="source_type">company</field>
+        <field name="source_path">company.name</field>
+        <field name="data_type">char</field>
+        <field name="required">True</field>
+    </record>
+
+    <record id="br_account_message_variable_posting_date" model="br.account.message.variable">
+        <field name="code">posting_date</field>
+        <field name="name">Data de Postagem</field>
+        <field name="source_type">account_move</field>
+        <field name="source_path">move.date</field>
+        <field name="data_type">date</field>
+        <field name="required">True</field>
+    </record>
+
+    <record id="br_account_message_variable_period" model="br.account.message.variable">
+        <field name="code">period</field>
+        <field name="name">Periodo</field>
+        <field name="source_type">account_move</field>
+        <field name="source_path">move.competence_id.name</field>
+        <field name="data_type">char</field>
+        <field name="required">True</field>
+    </record>
+
+    <record id="br_account_message_variable_move_name" model="br.account.message.variable">
+        <field name="code">move_name</field>
+        <field name="name">Numero do Lancamento</field>
+        <field name="source_type">account_move</field>
+        <field name="source_path">move.name</field>
+        <field name="data_type">char</field>
+        <field name="required">True</field>
+    </record>
+
+    <record id="br_account_message_variable_journal_name" model="br.account.message.variable">
+        <field name="code">journal_name</field>
+        <field name="name">Nome do Diario</field>
+        <field name="source_type">account_move</field>
+        <field name="source_path">move.journal_id.name</field>
+        <field name="data_type">char</field>
+        <field name="required">True</field>
+    </record>
+
+    <record id="br_account_message_variable_document_number" model="br.account.message.variable">
+        <field name="code">document_number</field>
+        <field name="name">Numero do Documento</field>
+        <field name="source_type">account_move</field>
+        <field name="source_path">move.ref</field>
+        <field name="data_type">char</field>
+        <field name="required">False</field>
+    </record>
+
+    <record id="br_account_message_variable_partner_name" model="br.account.message.variable">
+        <field name="code">partner_name</field>
+        <field name="name">Nome do Parceiro</field>
+        <field name="source_type">account_move_line</field>
+        <field name="source_path">line.partner_id.name</field>
+        <field name="data_type">char</field>
+        <field name="required">False</field>
+    </record>
+
+    <record id="br_account_message_variable_account_code" model="br.account.message.variable">
+        <field name="code">account_code</field>
+        <field name="name">Codigo da Conta</field>
+        <field name="source_type">account_move_line</field>
+        <field name="source_path">line.account_id.code</field>
+        <field name="data_type">char</field>
+        <field name="required">False</field>
+    </record>
+
+    <record id="br_account_message_variable_account_name" model="br.account.message.variable">
+        <field name="code">account_name</field>
+        <field name="name">Nome da Conta</field>
+        <field name="source_type">account_move_line</field>
+        <field name="source_path">line.account_id.name</field>
+        <field name="data_type">char</field>
+        <field name="required">False</field>
+    </record>
+
+    <record id="br_account_message_variable_cost_center_name" model="br.account.message.variable">
+        <field name="code">cost_center_name</field>
+        <field name="name">Nome do Centro de Custo</field>
+        <field name="source_type">account_move_line</field>
+        <field name="source_path">line.cost_center_id.name</field>
+        <field name="data_type">char</field>
+        <field name="required">False</field>
+    </record>
+
+    <record id="br_account_message_variable_item_name" model="br.account.message.variable">
+        <field name="code">item_name</field>
+        <field name="name">Nome do Item</field>
+        <field name="source_type">account_move_line</field>
+        <field name="source_path">line.item_id.name</field>
+        <field name="data_type">char</field>
+        <field name="required">False</field>
+    </record>
+
+    <record id="br_account_message_variable_value_class_name" model="br.account.message.variable">
+        <field name="code">value_class_name</field>
+        <field name="name">Nome da Classe de Valor</field>
+        <field name="source_type">account_move_line</field>
+        <field name="source_path">line.value_class_id.name</field>
+        <field name="data_type">char</field>
+        <field name="required">False</field>
+    </record>
+
+    <record id="br_account_message_variable_amount" model="br.account.message.variable">
+        <field name="code">amount</field>
+        <field name="name">Valor</field>
+        <field name="source_type">account_move_line</field>
+        <field name="source_path">line.balance</field>
+        <field name="data_type">monetary</field>
+        <field name="required">False</field>
+    </record>
+
+    <record id="br_account_message_variable_currency_name" model="br.account.message.variable">
+        <field name="code">currency_name</field>
+        <field name="name">Nome da Moeda</field>
+        <field name="source_type">account_move</field>
+        <field name="source_path">move.posting_currency_id.name</field>
+        <field name="data_type">char</field>
+        <field name="required">False</field>
+    </record>
+
+    <record id="br_account_message_variable_exchange_rate" model="br.account.message.variable">
+        <field name="code">exchange_rate</field>
+        <field name="name">Taxa de Cambio</field>
+        <field name="source_type">account_move_line</field>
+        <field name="source_path">line.exchange_rate</field>
+        <field name="data_type">float</field>
+        <field name="required">False</field>
+    </record>
+
+    <record id="br_account_message_variable_rule_name" model="br.account.message.variable">
+        <field name="code">rule_name</field>
+        <field name="name">Nome da Regra</field>
+        <field name="source_type">rule</field>
+        <field name="source_path">rule.name</field>
+        <field name="data_type">char</field>
+        <field name="required">False</field>
+    </record>
+</odoo>

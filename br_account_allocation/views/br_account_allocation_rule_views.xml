@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_br_account_allocation_rule_list" model="ir.ui.view">
+        <field name="name">br.account.allocation.rule.list</field>
+        <field name="model">br.account.allocation.rule</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="code"/>
+                <field name="name"/>
+                <field name="company_id"/>
+                <field name="frequency"/>
+                <field name="posting_mode"/>
+                <field name="matrix_id"/>
+                <field name="reverse_source"/>
+                <field name="date_start"/>
+                <field name="date_end"/>
+                <field name="active"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_br_account_allocation_rule_form" model="ir.ui.view">
+        <field name="name">br.account.allocation.rule.form</field>
+        <field name="model">br.account.allocation.rule</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="action_apply_current_month" string="Aplicar Mes Atual" type="object"/>
+                </header>
+                <sheet>
+                    <group>
+                        <field name="code"/>
+                        <field name="name"/>
+                        <field name="company_id"/>
+                        <field name="matrix_id"/>
+                    </group>
+                    <group>
+                        <field name="frequency"/>
+                        <field name="posting_mode"/>
+                        <field name="reverse_source"/>
+                        <field name="active"/>
+                    </group>
+                    <group>
+                        <field name="date_start"/>
+                        <field name="date_end"/>
+                    </group>
+                    <notebook>
+                        <page string="Filtros de Origem">
+                            <group>
+                                <field name="source_account_ids" widget="many2many_tags"/>
+                                <field name="source_cost_center_ids" widget="many2many_tags"/>
+                            </group>
+                            <group>
+                                <field name="source_item_ids" widget="many2many_tags"/>
+                                <field name="source_value_class_ids" widget="many2many_tags"/>
+                            </group>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_br_account_allocation_rule" model="ir.actions.act_window">
+        <field name="name">Regras de Rateio</field>
+        <field name="res_model">br.account.allocation.rule</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <menuitem
+        id="menu_br_account_allocation_rule"
+        name="Regras"
+        parent="br_account_allocation_menu_root"
+        action="action_br_account_allocation_rule"
+        sequence="20"
+    />
+</odoo>

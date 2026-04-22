@@ -1,0 +1,115 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_br_account_account_plan_list" model="ir.ui.view">
+        <field name="name">br.account.account.plan.list</field>
+        <field name="model">br.account.account.plan</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="code"/>
+                <field name="name"/>
+                <field name="company_id"/>
+                <field name="date_start"/>
+                <field name="date_end"/>
+                <field name="version"/>
+                <field name="active"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_br_account_account_plan_form" model="ir.ui.view">
+        <field name="name">br.account.account.plan.form</field>
+        <field name="model">br.account.account.plan</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        <field name="code"/>
+                        <field name="name"/>
+                        <field name="company_id"/>
+                        <field name="date_start"/>
+                        <field name="date_end"/>
+                        <field name="version"/>
+                        <field name="active"/>
+                        <field name="notes"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_br_account_account_plan" model="ir.actions.act_window">
+        <field name="name">Planos de Contas</field>
+        <field name="res_model">br.account.account.plan</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <record id="view_br_account_account_list" model="ir.ui.view">
+        <field name="name">br.account.account.list</field>
+        <field name="model">br.account.account</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="plan_id"/>
+                <field name="code"/>
+                <field name="name"/>
+                <field name="parent_id"/>
+                <field name="level"/>
+                <field name="allow_posting"/>
+                <field name="account_type"/>
+                <field name="nature"/>
+                <field name="requires_cost_center"/>
+                <field name="active"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_br_account_account_form" model="ir.ui.view">
+        <field name="name">br.account.account.form</field>
+        <field name="model">br.account.account</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        <field name="plan_id"/>
+                        <field name="code"/>
+                        <field name="name"/>
+                        <field name="parent_id"/>
+                        <field name="level" readonly="1"/>
+                        <field name="allow_posting"/>
+                        <field name="active"/>
+                    </group>
+                    <group>
+                        <field name="account_type"/>
+                        <field name="nature"/>
+                        <field name="requires_cost_center"/>
+                        <field name="requires_item"/>
+                        <field name="requires_value_class"/>
+                        <field name="allow_reconciliation"/>
+                        <field name="reconciliation_required_for_closing"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_br_account_account" model="ir.actions.act_window">
+        <field name="name">Contas</field>
+        <field name="res_model">br.account.account</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <menuitem
+        id="menu_br_account_account_plan"
+        name="Plano de Contas"
+        parent="br_account_core_menu_config"
+        action="action_br_account_account_plan"
+        sequence="40"
+    />
+
+    <menuitem
+        id="menu_br_account_account"
+        name="Contas"
+        parent="br_account_core_menu_config"
+        action="action_br_account_account"
+        sequence="50"
+    />
+</odoo>

@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_br_account_move_list_intercompany" model="ir.ui.view">
+        <field name="name">br.account.move.list.intercompany</field>
+        <field name="model">br.account.move</field>
+        <field name="inherit_id" ref="br_account_core.view_br_account_move_list"/>
+        <field name="arch" type="xml">
+            <field name="is_automatic" position="after">
+                <field name="is_intercompany"/>
+                <field name="related_company_id"/>
+            </field>
+        </field>
+    </record>
+
+    <record id="view_br_account_move_form_intercompany" model="ir.ui.view">
+        <field name="name">br.account.move.form.intercompany</field>
+        <field name="model">br.account.move</field>
+        <field name="inherit_id" ref="br_account_core.view_br_account_move_form"/>
+        <field name="arch" type="xml">
+            <field name="is_automatic" position="after">
+                <field name="is_intercompany"/>
+                <field name="intercompany_transaction_id"/>
+                <field name="related_company_id"/>
+                <field name="related_account_move_id"/>
+            </field>
+        </field>
+    </record>
+</odoo>

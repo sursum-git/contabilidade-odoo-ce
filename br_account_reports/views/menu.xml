@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <menuitem
+        id="br_account_reports_menu_root"
+        name="Relatorios"
+        parent="br_account_core.br_account_core_menu_root"
+        sequence="30"
+        groups="br_account_reports.group_br_account_reports_user,br_account_reports.group_br_account_reports_manager"
+    />
+</odoo>
